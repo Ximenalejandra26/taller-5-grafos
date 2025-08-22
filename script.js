@@ -13,7 +13,6 @@ class Grafo {
       this.listaAdyacencia[vertice] = [];
     }
   }
-
   
   // Agregar una arista dirigida (u -> v)
    agregarArista(origen, destino) {
@@ -22,4 +21,19 @@ class Grafo {
     } else {
       console.log("Error: vértice no existe");
     }
+  }
+
+    // Generar matriz de adyacencia
+  generarMatrizAdyacencia() {
+    let n = this.vertices.length;
+    let matriz = Array.from({ length: n }, () => Array(n).fill(0));
+
+    for (let i = 0; i < n; i++) {
+      let origen = this.vertices[i];
+      for (let destino of this.listaAdyacencia[origen]) {
+        let j = this.vertices.indexOf(destino);
+        matriz[i][j] = 1;
+      }
+    }
+    return matriz;
   }
