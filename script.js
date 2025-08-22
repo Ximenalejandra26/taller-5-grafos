@@ -13,3 +13,13 @@ class Grafo {
       this.listaAdyacencia[vertice] = [];
     }
   }
+
+  
+  // Agregar una arista dirigida (u -> v)
+   agregarArista(origen, destino) {
+    if (this.vertices.includes(origen) && this.vertices.includes(destino)) {
+      this.listaAdyacencia[origen].push(destino);
+    } else {
+      console.log("Error: vértice no existe");
+    }
+  }
