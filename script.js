@@ -37,3 +37,11 @@ class Grafo {
     }
     return matriz;
   }
+
+ // Imprimir lista de adyacencia
+  imprimirLista() {
+    console.log("Lista de Adyacencia:");
+    for (let vertice of this.vertices) {
+      console.log(vertice + " -> " + this.listaAdyacencia[vertice].join(", "));
+    }
+  }
